@@ -1,0 +1,748 @@
+/* Integration/layout plus user-authorized variants documented in COMPONENT_SOURCES.md.
+ * Shared reference components remain unchanged. */
+[hidden] { display:none !important; }
+.ads-site { --ads-action:var(--color-brand); --ads-surface:#f5f5f5; }
+.ads-page .nav__logo { width:auto; aspect-ratio:187 / 15; }
+.ads-actions { display:flex; flex-wrap:wrap; align-items:center; gap:24px; margin-top:24px; }
+/* Reference Community explore button sizing, copied from css/pages.css.
+ * Use its existing minimum-width rule for longer PRD labels; the font, border,
+ * colors and SVG hover behavior continue to come directly from shared CSS. */
+.ads-actions .btn-outline {
+ min-width:132px;
+ height:40px;
+ flex-shrink:0;
+ box-sizing:border-box;
+}
+.ads-feature-points { display:grid; gap:16px; margin-top:24px; }
+.ads-tools-heading { padding-bottom:0; }
+.ads-tools-heading .technology-values__header { margin-bottom:0; }
+/* The About switch sits inside each section's own width and spacing. */
+.ads-scheme-header { width:100%; margin-bottom:0; text-align:left; }
+.ads-scheme-header .timeline__view-btn:disabled { opacity:0.3; cursor:default; }
+:is(#tool-cards,.ads-tool-gallery-measure)[data-scheme="a"] .ads-tool-disclosure,
+:is(#tool-cards,.ads-tool-gallery-measure)[data-scheme="c"] :is(.technology-feature__media,.ads-tool-overview) { display:none; }
+:is(#tool-cards,.ads-tool-gallery-measure)[data-scheme="a"] :is(.ads-tool-overview,.ads-tool-detail,.ads-tool-detail-body) { display:contents; }
+:is(#tool-cards,.ads-tool-gallery-measure)[data-scheme="c"] {
+ width:var(--content-width);
+ margin:64px auto 0;
+ gap:16px;
+}
+:is(#tool-cards,.ads-tool-gallery-measure)[data-scheme="c"] article { height:auto; min-height:0; }
+:is(#tool-cards,.ads-tool-gallery-measure)[data-scheme="c"] .technology-feature__text {
+ display:grid;
+ grid-template-columns:minmax(0,1fr) minmax(0,2fr) auto;
+ column-gap:24px;
+ width:auto;
+}
+.ads-tool-logo {
+ display:block;
+ width:auto;
+ height:32px;
+ max-width:100%;
+ object-fit:contain;
+ object-position:left center;
+ margin-bottom:24px;
+}
+:is(#tool-cards,.ads-tool-gallery-measure)[data-scheme="c"] .ads-tool-disclosure {
+ display:grid;
+ grid-column:1/-1;
+ grid-template-columns:subgrid;
+ width:auto;
+ margin:0;
+ font-size:var(--heading-3-size);
+ line-height:var(--technology-card-leading,28px);
+}
+.ads-tool-toggle {
+ display:grid;
+ grid-column:1/-1;
+ grid-template-columns:subgrid;
+ align-items:center;
+ padding:0;
+ border:0;
+ background:none;
+ color:inherit;
+ font:inherit;
+ text-align:start;
+ cursor:pointer;
+}
+.ads-tool-toggle:focus-visible { outline:2px solid var(--color-brand); outline-offset:4px; }
+.ads-tool-row-name {
+ display:flex;
+ flex-direction:column;
+ align-items:flex-start;
+ gap:8px;
+}
+.ads-tool-row-name .ads-tool-logo { margin:0; }
+.ads-tool-preview,.ads-tool-preview-body { display:contents; }
+.ads-tool-row-desc {
+ grid-column:2;
+ color:var(--text-body);
+ font-size:16px;
+ font-weight:var(--weight-body);
+ line-height:24px;
+}
+.ads-tool-toggle .ads-create-chevron {
+ grid-column:3;
+ margin-inline:4px;
+ transition:transform var(--ads-tool-duration,300ms) var(--ads-tool-ease,ease);
+}
+.ads-tool-toggle[aria-expanded="true"] .ads-create-chevron { transform:translateY(2px) rotate(-45deg); }
+:is(#tool-cards,.ads-tool-gallery-measure)[data-scheme="c"] .ads-tool-detail {
+ display:grid;
+ grid-column:2/-1;
+ grid-template-rows:0fr;
+ opacity:0;
+ transition:grid-template-rows var(--ads-tool-duration,300ms) var(--ads-tool-ease,ease), opacity var(--ads-tool-duration,300ms) var(--ads-tool-ease,ease), padding-top var(--ads-tool-duration,300ms) var(--ads-tool-ease,ease);
+}
+:is(#tool-cards,.ads-tool-gallery-measure)[data-scheme="c"] .is-tool-open .ads-tool-detail {
+ grid-template-rows:1fr;
+ padding-top:var(--ads-tool-gap,12px);
+ opacity:1;
+}
+:is(#tool-cards,.ads-tool-gallery-measure) .ads-feature-points strong { display:block; }
+:is(#tool-cards,.ads-tool-gallery-measure)[data-scheme="c"] .ads-feature-points strong { display:inline; }
+:is(#tool-cards,.ads-tool-gallery-measure)[data-scheme="c"] .ads-tool-detail-body { min-height:0; overflow:hidden; }
+:is(#tool-cards,.ads-tool-gallery-measure)[data-scheme="c"] .ads-feature-points { margin-top:0; }
+:is(#tool-cards,.ads-tool-gallery-measure)[data-scheme="c"] .ads-actions { margin:0; padding-top:24px; }
+@media(max-width:1023px) {
+ :is(#tool-cards,.ads-tool-gallery-measure)[data-scheme="c"] {
+  width:calc(100% - 2 * var(--gutter));
+  max-width:var(--technology-content-max);
+  margin-top:clamp(40px,5vw,64px);
+ }
+ :is(#tool-cards,.ads-tool-gallery-measure)[data-scheme="c"] .technology-feature__text {
+  grid-template-columns:minmax(0,1fr) auto;
+  column-gap:16px;
+ }
+ .ads-tool-row-desc { grid-column:1/-1; grid-row:2; margin-top:12px; }
+ .ads-tool-toggle .ads-create-chevron { grid-column:2; grid-row:1; }
+ :is(#tool-cards,.ads-tool-gallery-measure)[data-scheme="c"] .ads-tool-detail { grid-column:1/-1; }
+}
+@media(prefers-reduced-motion:reduce) {
+ :is(#tool-cards,.ads-tool-gallery-measure)[data-scheme="c"] :is(.ads-tool-detail,.ads-create-chevron) { transition:none; }
+}
+/* The gallery expands the same disclosure directly when the pointer enters a card. */
+.ads-tool-feature {
+ display:grid;
+ grid-template-columns:20px minmax(0,1fr);
+ gap:12px;
+ align-items:start;
+}
+.ads-tool-feature svg { color:var(--color-brand); margin-top:2px; }
+:is(#tool-cards,.ads-tool-gallery-measure)[data-scheme="c"] .ads-feature-points { display:grid; gap:16px; }
+@media(min-width:1024px) {
+ :is(#tool-cards,.ads-tool-gallery-measure)[data-scheme="c"] { flex-direction:row; }
+ #tool-cards[data-scheme="c"] { height:var(--ads-tool-gallery-height,auto); }
+ .ads-tool-gallery-measure { position:absolute; visibility:hidden; pointer-events:none; }
+ .ads-tool-gallery-measure * { transition:none !important; }
+ :is(#tool-cards,.ads-tool-gallery-measure)[data-scheme="c"] article {
+  flex:1 1 0;
+  justify-content:flex-start;
+  overflow:hidden;
+  transition:flex-grow var(--ads-gallery-duration,300ms) var(--ads-gallery-ease,ease);
+ }
+ :is(#tool-cards,.ads-tool-gallery-measure)[data-scheme="c"] .is-tool-open { flex-grow:var(--ads-gallery-ratio,2.4); }
+ :is(#tool-cards,.ads-tool-gallery-measure)[data-scheme="c"] .technology-feature__text {
+  grid-template-columns:minmax(0,1fr);
+ }
+ :is(#tool-cards,.ads-tool-gallery-measure)[data-scheme="c"] :is(.ads-tool-preview,.ads-tool-detail) { grid-column:1/-1; }
+ :is(#tool-cards,.ads-tool-gallery-measure)[data-scheme="c"] .ads-tool-toggle .ads-create-chevron { display:none; }
+ :is(#tool-cards,.ads-tool-gallery-measure)[data-scheme="c"] .ads-tool-preview { display:block; }
+ :is(#tool-cards,.ads-tool-gallery-measure)[data-scheme="c"] .ads-tool-preview-body { display:block; }
+ :is(#tool-cards,.ads-tool-gallery-measure)[data-scheme="c"] .ads-tool-row-desc { display:block; }
+ .ads-tool-gallery-measure article:not(.is-tool-open) :is(.ads-tool-preview,.ads-tool-detail) { display:none !important; }
+ :is(#tool-cards,.ads-tool-gallery-measure)[data-scheme="c"] :is(.ads-tool-preview,.ads-tool-detail) {
+  padding-top:var(--ads-tool-gap,12px);
+  grid-template-rows:1fr;
+  opacity:1;
+  transition:none;
+ }
+ /* Use the expanded text width throughout the flex transition to avoid rewrapping. */
+ #tool-cards[data-scheme="c"] :is(.ads-tool-preview,.ads-tool-detail) {
+  width:var(--ads-tool-gallery-content-width,100%);
+  justify-self:start;
+ }
+ /* Commerce card copy uses 40px of rise with a 50ms cadence. */
+ #tool-cards[data-scheme="c"] :is(.ads-tool-row-desc,.ads-tool-feature,.ads-actions) {
+  opacity:var(--ads-copy-opacity,0);
+  transform:translateY(var(--ads-copy-distance,40px));
+  transition:opacity var(--ads-copy-duration,600ms) var(--ads-copy-ease,cubic-bezier(0.16,1,0.3,1)), transform var(--ads-copy-duration,600ms) var(--ads-copy-ease,cubic-bezier(0.16,1,0.3,1));
+  transition-delay:calc(var(--ads-copy-delay,0ms) + var(--card-text-order,0) * var(--ads-copy-stagger,50ms));
+ }
+ #tool-cards[data-scheme="c"] .ads-tool-feature:nth-child(1) { --card-text-order:1; }
+ #tool-cards[data-scheme="c"] .ads-tool-feature:nth-child(2) { --card-text-order:2; }
+ #tool-cards[data-scheme="c"] .ads-tool-feature:nth-child(3) { --card-text-order:3; }
+ #tool-cards[data-scheme="c"] .ads-actions { --card-text-order:4; }
+ #tool-cards[data-scheme="c"] .is-tool-open :is(.ads-tool-row-desc,.ads-tool-feature,.ads-actions) {
+  opacity:1;
+  transform:translateY(0);
+ }
+}
+@media(prefers-reduced-motion:reduce) {
+ #tool-cards[data-scheme="c"] :is(article,.ads-tool-row-desc,.ads-tool-feature,.ads-actions) {
+  transition:none;
+  transform:none;
+ }
+}
+#benefit-grid .ads-benefit-points strong { display:inline; }
+/* B: document paging pins one isolated tool and its matching photo.
+ * Layout is a business adaptation; typography, media surface and CTA are native. */
+.ads-tool-story-track,.ads-tool-story-screen { display:contents; }
+@media(min-width:1024px) {
+ .ads-page.has-pinned-tools { overflow:clip; }
+ .ads-tool-story-track { display:block; position:relative; margin-top:120px; }
+ .ads-tool-story-screen {
+  display:block;
+  position:sticky;
+  top:var(--ads-tool-story-pin-top,96px);
+  height:var(--ads-tool-story-screen-height,auto);
+ }
+ .ads-tool-story-screen > #tools {
+  position:absolute;
+  top:var(--ads-tool-story-title-top,24px);
+  left:0;
+  right:0;
+  padding-top:0;
+ }
+ .ads-tool-story-screen > #tool-cards[data-scheme="b"] {
+  position:absolute;
+  top:var(--ads-tool-story-body-top,160px);
+  left:0;
+  right:0;
+  margin:0 auto;
+ }
+}
+#tool-cards[data-scheme="b"] {
+ display:grid;
+ grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+ align-items:start;
+ width:var(--content-width);
+ margin:64px auto 0;
+ gap:64px;
+}
+.ads-tool-story-copy {
+ --ads-fade-range:var(--ads-sticky-fade-range,10%);
+ --ads-fade-end:var(--ads-sticky-fade-end,0.2);
+ position:relative;
+ display:grid;
+ align-content:start;
+ grid-auto-rows:max-content;
+ gap:120px;
+ min-width:0;
+ height:min(var(--ads-sticky-panel-height,640px),var(--ads-tool-story-max-height,640px));
+ overflow:hidden;
+ padding-left:24px;
+ padding-top:var(--ads-tool-story-head,0px);
+ padding-bottom:var(--ads-tool-story-tail,0px);
+}
+.ads-tool-story-copy:focus-visible { outline:2px solid var(--color-brand); outline-offset:4px; }
+#tool-cards[data-scheme="b"] article {
+ display:block;
+ min-height:0;
+ padding:0;
+}
+#tool-cards[data-scheme="b"] article .technology-feature__media,
+#tool-cards[data-scheme="b"] .ads-tool-disclosure { display:none; }
+#tool-cards[data-scheme="b"] .technology-feature__text { display:block; width:100%; min-width:0; }
+#tool-cards[data-scheme="b"] :is(.ads-tool-overview,.ads-tool-detail,.ads-tool-detail-body) { display:contents; }
+#tool-cards[data-scheme="b"] .ads-tool-overview h2 { width:auto; margin-bottom:8px; font-size:22px; line-height:24px; }
+#tool-cards[data-scheme="b"] .ads-feature-points strong { display:inline; }
+#tool-cards[data-scheme="b"] .ads-feature-points { gap:16px; margin-top:32px; }
+#tool-cards[data-scheme="b"] .ads-tool-logo { display:none; }
+#tool-cards[data-scheme="b"] .timeline__group p { opacity:1; }
+#tool-cards[data-scheme="b"] .ads-actions { margin-top:24px; }
+.ads-tool-story-visual { min-width:0; align-self:center; }
+#tool-cards .ads-tool-story-stage {
+ width:100%;
+ height:auto;
+ aspect-ratio:672 / 430;
+ max-height:var(--ads-tool-story-max-height,none);
+}
+.ads-tool-story-stage img {
+ position:absolute;
+ inset:0;
+ opacity:0;
+ transition:opacity var(--ads-sticky-image-duration,400ms) var(--ads-sticky-image-ease,cubic-bezier(0.16,1,0.3,1));
+}
+.ads-tool-story-stage img.is-story-current { opacity:1; }
+.ads-tool-story-indicator {
+ position:absolute;
+ left:0;
+ top:0;
+ width:2px;
+ height:32px;
+ background:var(--color-brand);
+ border-radius:1px;
+ transition:transform var(--ads-sticky-indicator-duration,380ms) var(--ads-sticky-indicator-ease,cubic-bezier(0.22,1,0.36,1));
+}
+@media(max-width:1023px) {
+ #tool-cards[data-scheme="b"] {
+  display:block;
+  width:calc(100% - 2 * var(--gutter));
+  max-width:var(--technology-content-max);
+  margin-top:clamp(40px,5vw,64px);
+ }
+ .ads-tool-story-copy { gap:64px; height:auto; overflow:visible; padding:0; }
+ .ads-tool-story-visual,.ads-tool-story-indicator { display:none; }
+ #tool-cards[data-scheme="b"] article { display:grid; grid-template-columns:minmax(0,1fr); gap:32px; }
+ #tool-cards[data-scheme="b"] article .technology-feature__media { display:block; }
+ #tool-cards[data-scheme="b"] .technology-feature__text { width:100%; }
+ #tool-cards[data-scheme="b"] .ads-feature-points p + p { margin-top:0; }
+}
+@media(prefers-reduced-motion:reduce) {
+ .ads-tool-story-stage img,.ads-tool-story-indicator { transition:none; }
+}
+/* Technology Responsible outer cards; Careers story supplies the inner neutral
+   gray surface and radius. Only the media layout is adapted here. */
+#benefit-grid .ads-benefit-card {
+ height:auto;
+ min-height:480px;
+ justify-content:flex-start;
+ gap:32px;
+}
+#benefit-grid .ads-benefit-art {
+ display:grid;
+ place-items:center;
+ padding:16px;
+}
+/* Override only the source story's desktop layout, not its surface.
+   17px retains the old 16px padding + 1px border footprint so artwork position,
+   76% size and motion clipping bounds remain unchanged after removing the rim. */
+#benefit-grid .ads-benefit-art.careers-story {
+ display:grid!important;
+ width:100%!important;
+ padding:17px!important;
+ gap:0!important;
+}
+#benefit-grid[data-scheme="a"] .ads-benefit-art { aspect-ratio:5 / 4; }
+@media(min-width:1024px) {
+ #benefit-grid[data-scheme="a"] .ads-benefit-card { min-height:560px; }
+}
+.ads-benefit-visual { display:block; width:100%; height:100%; }
+/* The lower SVG is sampled by native HTML glass; the original SVG preserves
+   foreground symbols and role animation matrices in the upper drawing plane. */
+.ads-benefit-visual[data-native-glass-foreground] [data-art-element] { visibility:hidden; }
+.ads-benefit-visual[data-native-glass-foreground~="pin"] [data-art-element="pin"],
+.ads-benefit-visual[data-native-glass-foreground~="spark"] [data-art-element="spark"] { visibility:visible; }
+.ads-benefit-visual[data-native-glass-foreground] foreignObject { visibility:hidden; }
+#benefit-grid[data-scheme="a"] .ads-benefit-visual { width:76%; height:76%; }
+#benefit-grid[data-scheme="b"] .ads-benefit-art {
+ width:40px;
+ height:40px;
+ aspect-ratio:auto;
+ border:0;
+ border-radius:0;
+ overflow:visible;
+ padding:0;
+ background:none;
+}
+#benefit-grid h3 { margin-bottom:0; }
+#benefit-grid .ads-benefit-points { display:grid; gap:16px; }
+@media(max-width:1023px) {
+ #benefit-grid .ads-benefit-card { min-height:0; }
+ #benefit-grid[data-scheme="a"] { grid-template-columns:1fr; }
+ #benefit-grid[data-scheme="a"] .ads-benefit-art {
+  max-width:400px;
+  align-self:center;
+ }
+}
+
+.ads-review { position:fixed; bottom:16px; left:16px; z-index:1200; background:var(--color-bg); padding:16px; }
+.ads-sr-only { position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+/* Existing product illustration remains artwork, not website component styling. */
+.technology-feature__media>.product-visual { min-height:100%; height:100%; border-radius:0; }
+/* Content layout for native components: preserve their visual declarations. */
+.ads-faq { align-items:flex-start; }
+/* Match the top padding of the Timeline after the Commerce card section. */
+.commerce-seeding + .ads-faq { padding-top:120px; }
+.ads-faq .discovery-accordion { min-width:0; }
+.ads-faq .discovery-accordion__row h3 { white-space:normal; }
+/* Keep the same icon and title on hover, as on the live Discovery accordion. */
+.page .ads-faq .discovery-accordion__row:hover h3 { color:var(--text-heading); }
+.ads-faq .discovery-accordion__row:hover .discovery-accordion__trigger img {
+ content:normal;
+ opacity:0.8;
+}
+/* Motion measured on the Discovery page. Shared CSS supplies the grid states. */
+.ads-faq .discovery-accordion__detail-wrap {
+ padding-top:var(--ads-faq-gap,12px);
+ transition:grid-template-rows var(--ads-faq-duration,300ms) var(--ads-faq-ease,ease), opacity var(--ads-faq-duration,300ms) var(--ads-faq-ease,ease), padding-top var(--ads-faq-duration,300ms) var(--ads-faq-ease,ease);
+}
+.ads-faq .discovery-accordion__detail-wrap.is-collapsed { padding-top:0; }
+.ads-faq .discovery-accordion__trigger img { transition:transform var(--ads-faq-duration,300ms) var(--ads-faq-ease,ease); }
+.ads-faq .discovery-accordion__trigger[aria-expanded="true"] img { transform:rotate(var(--ads-faq-angle,45deg)); }
+@media (prefers-reduced-motion:reduce) {
+ .ads-faq .discovery-accordion__detail-wrap,
+ .ads-faq .discovery-accordion__trigger img { transition:none; }
+}
+/* Reuse the reference mobile navigation surface for desktop disclosures. */
+.ads-page .nav .ads-tools-menu,
+.ads-page .nav .ads-create-menu {
+    position: absolute;
+    top: calc(100% + 4px);
+    right: var(--gutter);
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    width: min(320px, calc(100vw - 2 * var(--technology-side)));
+    max-height: min(500px, calc(100dvh - 92px));
+    overflow-y: auto;
+    padding: 8px;
+    border: 1px solid var(--color-separator);
+    border-radius: var(--radius-lg);
+    background: var(--color-bg);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+    color: var(--color-text);
+}
+.ads-page .nav .ads-tools-menu.is-open { display:flex; }
+.ads-page .nav .ads-create-menu {
+    inset-inline: 0 auto;
+    top: calc(100% + 8px);
+    display: flex;
+    width: max-content;
+    max-width: calc(100vw - 2 * var(--gutter));
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    transition: opacity var(--ads-menu-duration,180ms) var(--ads-menu-ease,ease), transform var(--ads-menu-duration,180ms) var(--ads-menu-ease,ease), visibility var(--ads-menu-duration,180ms);
+    list-style: none;
+}
+.ads-page .nav .ads-create-menu[inert] {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(calc(-1 * var(--ads-menu-distance,4px)));
+}
+#create-trigger {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+#create-trigger:focus-visible,
+.ads-create-menu a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+/* Shape and dimensions from the original timeline down control. */
+.ads-create-chevron {
+    width: 8px;
+    height: 8px;
+    flex: none;
+    border-top: 1.5px solid currentColor;
+    border-right: 1.5px solid currentColor;
+    transform: translateY(-2px) rotate(135deg);
+    transition: transform var(--ads-menu-duration,180ms) var(--ads-menu-ease,ease);
+}
+#create-trigger[aria-expanded="true"] .ads-create-chevron { transform: translateY(2px) rotate(-45deg); }
+.ads-page .nav :is(.ads-create-menu, .ads-tools-menu) a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 8px;
+    color: var(--text-heading);
+}
+@media (hover:hover) and (pointer:fine) {
+    #create-trigger:hover { opacity:0.72; }
+    .ads-page .nav .ads-create-menu a:hover { opacity:1; background:var(--ads-surface); }
+}
+@media (prefers-reduced-motion:reduce) {
+ .ads-page .nav .ads-create-menu, .ads-create-chevron { transition:none; }
+}
+@media(min-width:1024px) {
+    .ads-page .nav .ads-tools-menu, .ads-page .nav .ads-create-menu { --technology-side:20px; }
+    /* Keep both lists' original gaps; equal auto margins balance the free
+       space between the fixed logo and the right-aligned utility group. */
+    #site-header > #main-navigation { margin-inline:auto; flex-shrink:0; }
+    #site-header > #nav-utilities { flex-shrink:0; align-items:center; }
+}
+/* Authorized reference: e.xiaohongshu.com/home .login-button (2026-11-20).
+   Keep its 32/24/14/600 and 250ms values; auto width + 16px side padding
+   accommodate the existing bilingual label. Dark/white header states follow
+   the existing sticky class. Font and page scaling stay with this demo. */
+#site-header .ads-language-toggle {
+ display:inline-flex;
+ align-items:center;
+ gap:6px;
+ white-space:nowrap;
+}
+#site-header :is(.ads-nav-utilities-start,.signed-out-entry,.account-host) { display:flex; align-items:center; }
+.ads-language-icon { display:block; width:16px; height:16px; flex:none; }
+#site-header .ads-nav-login {
+ box-sizing:border-box;
+ display:inline-flex;
+ justify-content:center;
+ align-items:center;
+ width:max-content;
+ min-width:60px;
+ height:32px;
+ min-height:32px;
+ padding:0 16px;
+ border:0;
+ border-radius:24px;
+ background:var(--color-brand);
+ color:var(--text-on-media);
+ font-family:inherit;
+ font-size:14px;
+ font-weight:600;
+ line-height:20px;
+ white-space:nowrap;
+ transition:background-color 250ms ease, color 250ms ease;
+}
+#site-header .ads-language-toggle:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+#site-header .ads-nav-login:focus-visible { outline:2px solid var(--color-brand); outline-offset:3px; }
+@media(min-width:1024px) {
+ #site-header.nav--on-dark:not(.nav--sticky) .ads-nav-login { background:#fff; color:rgba(0,0,0,.7); }
+}
+@media(hover:hover) and (pointer:fine) {
+ #site-header .ads-nav-login:hover { opacity:1; background:#ff3f59; }
+}
+@media(min-width:1024px) and (hover:hover) and (pointer:fine) {
+ #site-header.nav--on-dark:not(.nav--sticky) .ads-nav-login:hover { background:#e2e2e2; }
+}
+@media(max-width:1023px) {
+ /* The mobile menu has a white surface even above the dark Hero. */
+ #site-header .signed-out-entry { padding:6px 16px; }
+ #site-header .ads-nav-login { height:44px; min-height:44px; }
+}
+@media(prefers-reduced-motion:reduce) {
+ #site-header .ads-nav-login { transition:none; }
+}
+/* Authorized Hero secondary variant: keep the Careers size and spacing,
+   with an open surface in both resting and hover states. */
+.ads-page .careers-hero__cta--secondary {
+ background:transparent;
+ color:var(--text-on-media);
+ border-color:var(--text-on-media);
+}
+.ads-page .careers-hero__cta--secondary:focus-visible {
+ outline:2px solid currentColor;
+ outline-offset:3px;
+}
+@media(hover:hover) and (pointer:fine) {
+ .ads-page .careers-hero__cta--secondary:hover {
+  background:transparent;
+  text-decoration:underline;
+  text-underline-offset:3px;
+ }
+}
+@media(max-width:1023px) {
+ /* Match Careers' subtitle opacity without applying its page-wide layout to Red Ads. */
+ .ads-page .page-hero--careers .page-hero__copy p { opacity:1; }
+ #create-trigger { width:100%; min-height:44px; padding-inline:16px; font-size:16px; line-height:24px; }
+ .ads-create.is-active > #create-trigger { color:var(--technology-text-brand); }
+ .ads-page .nav .ads-create-menu {
+    position:static;
+    width:auto;
+    max-height:200px;
+    overflow:hidden;
+    transform:none;
+    transition-property:max-height, opacity, visibility;
+    padding:0;
+    margin-inline:16px 8px;
+    border:0;
+    border-inline-start:1px solid var(--color-separator);
+    border-radius:0;
+    box-shadow:none;
+    background:transparent;
+ }
+ .ads-page .nav .ads-create-menu[inert] { max-height:0; transform:none; }
+ .ads-page .nav .ads-create-menu a { padding:8px 12px; font-size:14px; line-height:21px; }
+ .ads-nav-utilities-start { margin-block-start:16px; }
+ .ads-faq .discovery-accordion { width:100%; }
+ .ads-faq .discovery-accordion__detail { width:100%; }
+ .ads-page .technology-feature__media>.product-visual { min-height:430px; }
+ .ads-tools-heading { padding-bottom:0; }
+}
+/* LEAD placement and text fit. The seed card appearance comes from pages.css. */
+#approach .seed-card__footer h3 { max-width:min(100% - 52px, 200px); }
+#approach .seed-card__copy h3 { max-width:100%; }
+/* Keep the Commerce card height. Scroll long copy above the close button. */
+#approach .seed-card--expanded .seed-card__content {
+ padding-bottom:88px;
+}
+#approach .seed-card__copy {
+ min-height:0;
+ overflow-y:auto;
+}
+#lead-cards .ads-lead-preview {
+ --lead-motion:var(--ads-lead-duration,260ms) var(--ads-lead-ease,ease);
+ justify-content:flex-start;
+ background:var(--color-bg);
+ border:1px solid var(--color-border-soft);
+}
+.ads-lead-preview::after { display:none; }
+#lead-cards .ads-lead-preview h3 {
+ margin:0;
+ color:var(--text-heading);
+}
+.ads-lead-title {
+ position:relative;
+ display:block;
+ width:100%;
+ padding:var(--ads-lead-title-space,160px) 0 0;
+ border:0;
+ background:none;
+ color:inherit;
+ font:inherit;
+ text-align:start;
+ transition:padding-top var(--lead-motion);
+}
+.ads-lead-title:focus-visible,
+.ads-lead-body:focus-visible { outline:2px solid var(--color-brand); outline-offset:3px; }
+.ads-lead-letter {
+ display:inline-block;
+ color:var(--color-brand);
+ transform:translateY(var(--ads-lead-offset,-57px)) scale(var(--ads-lead-scale,4.667));
+ transform-origin:left 75%;
+ transition:transform var(--lead-motion);
+}
+.ads-lead-title-summary {
+ position:absolute;
+ inset:auto 0 0;
+ transition:opacity var(--ads-lead-title-duration,110ms) var(--ads-lead-ease,ease);
+}
+.ads-lead-title-rest { opacity:0; transition:opacity var(--ads-lead-title-duration,110ms) var(--ads-lead-ease,ease); }
+.ads-lead-body {
+ min-height:0;
+ margin-top:16px;
+ overflow:hidden;
+ color:var(--text-body);
+ font-size:16px;
+ line-height:24px;
+}
+/* Shared scrollable card copy retains scrolling with its scrollbar hidden. */
+.ads-card-scroll { scrollbar-width:none; -ms-overflow-style:none; }
+.ads-card-scroll::-webkit-scrollbar { display:none; width:0; height:0; }
+/* Adapt the reference About mask to fade the last 20% of scrollable copy. */
+.ads-card-scroll.has-more-below {
+ -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 calc(100% - var(--ads-fade-range,20%)),rgba(0,0,0,var(--ads-fade-end,0)) 100%);
+ mask-image:linear-gradient(180deg,#000 0%,#000 calc(100% - var(--ads-fade-range,20%)),rgba(0,0,0,var(--ads-fade-end,0)) 100%);
+}
+.ads-lead-body p { margin:0; }
+.ads-lead-details {
+ display:grid;
+ gap:16px;
+ margin-top:16px;
+}
+.ads-lead-details > p {
+ opacity:0;
+ transform:translateY(var(--ads-lead-copy-distance,40px));
+ transition:opacity var(--ads-lead-copy-duration,600ms) var(--ads-lead-copy-ease,cubic-bezier(0.16,1,0.3,1)), transform var(--ads-lead-copy-duration,600ms) var(--ads-lead-copy-ease,cubic-bezier(0.16,1,0.3,1));
+}
+.ads-lead-details strong { display:block; color:var(--text-heading); }
+.is-lead-open .ads-lead-title { padding-top:0; }
+.is-lead-open .ads-lead-letter { transform:none; }
+.is-lead-open .ads-lead-title-summary { opacity:0; }
+.is-lead-open .ads-lead-title-rest { opacity:1; transition-delay:var(--ads-lead-title-delay,150ms); }
+.is-lead-open .ads-lead-body { overflow-y:auto; }
+.is-lead-open .ads-lead-details > p { opacity:1; transform:none; transition-delay:var(--ads-lead-copy-delay,130ms); }
+.is-lead-open .ads-lead-details > p + :where(p) { transition-delay:calc(var(--ads-lead-copy-delay,130ms) + var(--ads-lead-copy-stagger,50ms)); }
+@media(prefers-reduced-motion:reduce) {
+ .ads-lead-preview :is(.ads-lead-title,.ads-lead-letter,.ads-lead-title-summary,.ads-lead-title-rest),
+ .ads-lead-preview .ads-lead-details > p { transition:none; }
+ .ads-lead-preview .ads-lead-details > p { transform:none; }
+}
+@media(max-width:1023px) {
+ /* Commerce still scales on mobile. Match both visible gaps around LEAD as Red Ads reflows. */
+ .ads-page { --ads-commerce-section-padding:calc(120px * var(--page-scale, 1)); }
+ #get-started { padding-bottom:var(--ads-commerce-section-padding); }
+ #approach { padding-block:var(--ads-commerce-section-padding); }
+ .commerce-seeding + .ads-faq { padding-top:var(--ads-commerce-section-padding); }
+ #approach :is(.commerce-seeding__header,.commerce-seeding__cards) { width:100%; }
+ #approach .commerce-seeding__cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .page #approach .dc-btn__touch-target { max-width:84px; max-height:84px; }
+}
+@media(max-width:639px) {
+ #approach .commerce-seeding__cards { grid-template-columns:minmax(0,1fr); }
+}
+@media(max-width:359px) {
+ #lead-cards .ads-lead-preview { padding-inline:24px; }
+}
+
+/* Strengthen contrast where the copy crosses the brighter part of the photo. */
+.ads-page .page-hero--careers .page-hero__overlay {
+ background:linear-gradient(180deg,rgba(0,0,0,.3) 40%,rgba(0,0,0,.48) 100%);
+}
+@media(max-width:639px) {
+ .ads-page .ads-faq { padding-bottom:40px; }
+}
+/* Layout for the additional source-copy slots; original type/button rules stay intact. */
+.ads-legal {
+ display:flex;
+ align-items:center;
+ padding:0 var(--technology-side, 40px) 24px;
+ color:var(--text-muted);
+ font-size:14px;
+ line-height:20px;
+}
+.ads-legal span + span {
+ margin-inline-start:10px;
+ padding-inline-start:10px;
+ border-inline-start:1px solid var(--color-separator);
+}
+/* The reference timeline cancels desktop page zoom for its controls. */
+@media (width > 1023px) {
+ .ads-scheme-header .timeline__view-switch { zoom:calc(1 / var(--page-scale, 1)); }
+}
+/* The actual Careers story class supplies its gray surface, radius and desktop
+   48/32 padding. These rules only adapt that card to the business split layout.
+   Technology supplies the existing body type; its white-card border is removed. */
+#get-started .technology-values__grid { display:block; }
+#step-grid {
+ display:flex;
+ flex-direction:column;
+ width:var(--content-width);
+ max-width:100%;
+ margin-inline:auto;
+ padding:0;
+}
+#step-grid .ads-step-card {
+ display:grid!important;
+ width:100%!important;
+ grid-template-columns:minmax(0,2fr) minmax(0,3fr);
+ align-items:center;
+ gap:40px!important;
+ border:0;
+}
+@media(max-width:1023px) {
+ #step-grid { width:100%; }
+ #step-grid .ads-step-card { grid-template-columns:minmax(0,1fr); gap:24px!important; padding:32px!important; }
+}
+@media(max-width:479px) {
+ #step-grid .ads-step-card { padding:24px!important; }
+
+}
+.ads-legal { flex-wrap:wrap; row-gap:8px; }
+
+/* User-requested Option B paging: no neighboring copy, icons or progress line. */
+#tool-cards[data-scheme="b"] .ads-tool-feature { display:block; }
+#tool-cards[data-scheme="b"] .ads-tool-feature > svg,
+#tool-cards[data-scheme="b"] .ads-tool-story-indicator { display:none; }
+#tool-cards[data-scheme="b"] .ads-tool-story-copy { padding-left:0; mask-image:none; -webkit-mask-image:none; }
+@media(min-width:1024px) {
+ #tool-cards[data-scheme="b"] .ads-tool-story-copy {
+  display:block; overflow:hidden; padding-block:0;
+  height:var(--ads-tool-story-body-height,640px);
+ }
+ #tool-cards[data-scheme="b"] .ads-tool-story-copy > article {
+  position:absolute; inset:0; height:100%; width:100%; box-sizing:border-box;
+  display:grid; grid-template-rows:minmax(0,1fr);
+  overflow-y:auto; overflow-x:hidden; scrollbar-width:none;
+  visibility:hidden; opacity:0; pointer-events:none;
+ }
+ #tool-cards[data-scheme="b"] .ads-tool-story-copy > article::-webkit-scrollbar { display:none; }
+ #tool-cards[data-scheme="b"] .ads-tool-story-copy > article.is-story-current {
+  visibility:visible; opacity:1; pointer-events:auto;
+ }
+ #tool-cards[data-scheme="b"] .ads-tool-story-copy > article > .technology-feature__text {
+  /* Use the same row center as the adjacent visual. Oversized copy starts
+     at the top so the existing short-screen scroll area remains readable. */
+  align-self:safe center; margin-block:0;
+ }
+ #tool-cards[data-scheme="b"] .ads-tool-story-stage img { visibility:hidden; transition:none; }
+ #tool-cards[data-scheme="b"] .ads-tool-story-stage img.is-story-current { visibility:visible; }
+}

@@ -1,0 +1,130 @@
+/* Focused UI fragments for the two CTA artworks. Illustration-only controls. */
+.ads-step-art { container-type:inline-size; display:grid; align-items:center; min-width:0; pointer-events:none; }
+.ads-step-art svg { flex:none; display:block; }
+.ads-step-art strong,.ads-step-art b { font-weight:var(--weight-emphasis); }
+.ads-step-edge {
+ --edge-top:var(--ads-step-edge-top,3%);
+ --edge-side:var(--ads-step-edge-side,4%);
+ --edge-bottom:var(--ads-step-edge-bottom,6%);
+ color:var(--text-body); font:400 12px/1.5 var(--font);
+ padding:16px 16px 24px; min-width:0;
+ -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 var(--edge-top),#000 calc(100% - var(--edge-bottom)),transparent 100%),linear-gradient(to right,transparent 0%,#000 var(--edge-side),#000 calc(100% - var(--edge-side)),transparent 100%);
+ mask-image:linear-gradient(to bottom,transparent 0%,#000 var(--edge-top),#000 calc(100% - var(--edge-bottom)),transparent 100%),linear-gradient(to right,transparent 0%,#000 var(--edge-side),#000 calc(100% - var(--edge-side)),transparent 100%);
+ -webkit-mask-composite:source-in;
+ mask-composite:intersect;
+}
+.ads-site[data-step-edge-disabled] .ads-step-edge { -webkit-mask-image:none; mask-image:none; }
+.ads-step-fragments { display:grid; gap:16px; min-width:0; }
+.ads-step-fragment-heading { display:flex; align-items:center; padding-left:16px; }
+.ads-step-product-logo { height:24px; width:auto; max-width:100%; }
+.ads-step-certification { display:grid; gap:20px; padding:28px; border:1px solid var(--color-separator); border-radius:var(--radius-lg); background:var(--color-bg); min-width:0; }
+.ads-step-section-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.ads-step-section-heading > strong { font-size:18px; line-height:1.4; color:var(--text-heading); }
+.ads-step-ui-badge { display:inline-flex; flex:none; align-items:center; gap:5px; padding:4px 8px; border:1px solid var(--color-separator); border-radius:var(--radius-pill); font-size:10px; white-space:nowrap; }
+.ads-step-ui-badge::before { content:""; width:4px; height:4px; border-radius:50%; background:var(--color-brand); }
+.ads-step-progress { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); align-items:start; gap:10px; padding-bottom:20px; border-bottom:1px solid var(--color-separator); }
+.ads-step-progress-item { display:flex; align-items:center; gap:6px; min-width:0; color:var(--text-muted); font-size:10px; }
+.ads-step-progress-number { display:grid; place-items:center; flex:none; width:22px; height:22px; border:1px solid var(--color-border-soft); border-radius:50%; }
+.ads-step-progress-number svg { width:12px; height:12px; }
+.ads-step-progress-item.is-current { color:var(--color-brand); }
+.ads-step-progress-item.is-current .ads-step-progress-number { border-color:currentColor; }
+.ads-step-progress-item.is-complete .ads-step-progress-number { background:var(--ads-surface); color:var(--text-heading); }
+.ads-step-business-form { display:grid; gap:18px; }
+.ads-step-input-grid { display:grid; }
+.ads-step-input-field { min-width:0; display:grid; gap:6px; font-size:11px; }
+.ads-step-input-field > div { border:1px solid var(--color-separator); border-radius:6px; padding:10px 12px; color:var(--text-muted); }
+.ads-step-field { position:relative; min-width:0; border:1px solid var(--color-separator); border-radius:var(--radius-md); }
+.ads-step-field--focus::after { content:""; position:absolute; inset:-1px; border:1px solid var(--color-brand); border-radius:inherit; pointer-events:none; }
+.ads-step-upload { display:flex; align-items:center; gap:14px; padding:20px 16px; }
+.ads-step-document { display:grid; justify-items:center; align-content:center; gap:4px; flex:none; width:44px; height:54px; background:var(--ads-surface); border:1px solid var(--color-separator); border-radius:6px; color:var(--color-brand); }
+.ads-step-document > svg { width:22px; height:22px; }
+.ads-step-document i { display:block; width:18px; height:2px; border-radius:var(--radius-pill); background:var(--color-border-soft); }
+.ads-step-document i:last-child { width:12px; }
+.ads-step-upload > div { display:grid; gap:4px; min-width:0; }
+.ads-step-upload > div > span { color:var(--text-muted); font-size:10px; }
+.ads-step-upload-action { display:flex; align-items:center; justify-content:center; gap:6px; margin-left:auto; padding:8px; border:1px solid var(--color-separator); border-radius:6px; font-size:10px; }
+.ads-step-upload-action svg { width:14px; height:14px; }
+.ads-step-context-lines { display:grid; gap:8px; padding-top:4px; }
+.ads-step-context-lines i { display:block; height:5px; width:70%; border-radius:var(--radius-pill); background:var(--ads-surface); }
+.ads-step-context-lines i:last-child { width:45%; }
+/* Two related fragments with staggered positions, no full application shell. */
+.ads-step-edge--campaign .ads-step-fragments { position:relative; }
+.ads-step-edge--campaign .ads-step-fragment-heading { grid-column:1; padding:0 0 4px 16px; }
+.ads-step-edge--campaign .ads-step-section-heading { padding:0 16px; }
+.ads-step-campaign-grid { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:16px; align-items:start; }
+.ads-step-campaign-form { display:grid; gap:20px; min-width:0; padding:22px 18px; border:1px solid var(--color-separator); border-radius:var(--radius-lg); background:var(--color-bg); }
+.ads-step-config-block { display:grid; gap:10px; }
+.ads-step-config-label { display:flex; align-items:center; gap:6px; color:var(--text-heading); }
+.ads-step-config-label b { color:var(--text-muted); font:400 10px/1 var(--font-number); }
+.ads-step-goals { display:flex; gap:6px; }
+.ads-step-goals > span { display:flex; align-items:center; gap:5px; flex:1; padding:8px 6px; min-width:0; border:1px solid var(--color-separator); border-radius:6px; font-size:10px; }
+.ads-step-goals svg { width:13px; height:13px; }
+.ads-step-goals .is-current { border-color:var(--color-brand); color:var(--color-brand); }
+.ads-step-goals i { width:5px; height:5px; border-radius:50%; background:currentColor; margin-left:auto; flex:none; }
+.ads-step-config-block.ads-step-field { padding:12px; }
+.ads-step-select { display:flex; align-items:center; justify-content:space-between; gap:6px; min-width:0; padding:10px 8px; border:1px solid var(--color-separator); border-radius:6px; color:var(--text-muted); font-size:11px; }
+.ads-step-select svg { width:12px; height:12px; }
+.ads-step-chips { display:flex; align-items:center; flex-wrap:wrap; gap:6px; }
+.ads-step-chips > span { display:flex; align-items:center; gap:5px; padding:4px 6px; border-radius:var(--radius-pill); background:var(--ads-surface); font-size:10px; }
+.ads-step-chips svg { width:10px; height:10px; }
+.ads-step-budget-symbol { display:block; width:18px; height:4px; border-radius:var(--radius-pill); background:var(--color-separator); }
+.ads-step-preview-wrap { display:grid; gap:10px; margin-top:24px; min-width:0; }
+.ads-step-preview-label { color:var(--text-muted); font-size:11px; }
+.ads-step-ad-preview { border:1px solid var(--color-separator); border-radius:var(--radius-md); overflow:hidden; background:var(--color-bg); }
+.ads-step-post-header { display:flex; align-items:center; gap:6px; padding:10px; font-size:10px; }
+.ads-step-post-avatar { display:grid; place-items:center; flex:none; width:24px; height:24px; border-radius:50%; background:var(--ads-surface); }
+.ads-step-post-avatar svg { width:13px; height:13px; }
+.ads-step-post-header > span:nth-child(2) { display:grid; gap:1px; flex:1; }
+.ads-step-post-header small { color:var(--text-muted); font-size:8px; }
+.ads-step-post-header > svg { width:12px; height:12px; }
+/* Decorative preview crop keeps the denser second illustration near the first
+   card's height; this is artwork composition, not a new site component token. */
+.ads-step-post-cover { display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; }
+.ads-step-post-body { display:grid; gap:10px; padding:12px; font-size:11px; }
+.ads-step-post-lines { display:grid; gap:4px; }
+.ads-step-post-lines i { height:3px; border-radius:var(--radius-pill); background:var(--color-separator); }
+.ads-step-post-lines i:last-child { width:65%; }
+.ads-step-post-actions { display:flex; align-items:center; gap:8px; }
+.ads-step-post-actions > svg { width:12px; height:12px; }
+.ads-step-post-actions > span { display:flex; align-items:center; gap:4px; margin-left:auto; font-size:8px; color:var(--color-brand); }
+.ads-step-post-actions > span svg { width:10px; height:10px; }
+@container(max-width:620px) {
+ .ads-step-edge { padding:16px; }
+ .ads-step-upload-action > span { display:none; }
+ .ads-step-certification { padding:24px 20px; }
+ .ads-step-campaign-grid { gap:12px; }
+ .ads-step-campaign-form { padding:18px 12px; }
+ .ads-step-goals { flex-wrap:wrap; }
+ .ads-step-goals > span { flex-basis:100%; }
+}
+@container(max-width:400px) {
+ .ads-step-edge {
+  --edge-top:min(var(--ads-step-edge-top,3%),3%);
+  --edge-side:min(var(--ads-step-edge-side,4%),4%);
+  --edge-bottom:min(var(--ads-step-edge-bottom,6%),6%);
+  padding:16px 8px; font-size:11px;
+ }
+ .ads-step-product-logo { height:22px; }
+ .ads-step-fragment-heading { padding-left:8px; }
+ .ads-step-certification { gap:16px; padding:20px 14px; }
+ .ads-step-section-heading > strong { font-size:16px; }
+ .ads-step-ui-badge { font-size:9px; padding:3px 6px; }
+ .ads-step-progress { gap:6px; }
+ .ads-step-progress-item { font-size:8px; gap:4px; align-items:flex-start; }
+ .ads-step-progress-number { width:17px; height:17px; }
+ .ads-step-upload { padding:14px 10px; gap:8px; }
+ .ads-step-document { width:32px; height:44px; }
+ .ads-step-upload > div > span { font-size:9px; }
+ .ads-step-upload-action { padding:6px; }
+ .ads-step-campaign-grid { grid-template-columns:minmax(0,1fr); gap:0; }
+ .ads-step-campaign-form { gap:16px; padding:20px 14px; }
+ .ads-step-goals { flex-wrap:nowrap; }
+ .ads-step-goals > span { flex-basis:auto; font-size:9px; }
+ .ads-step-preview-wrap { margin:16px 12px 0; }
+ .ads-step-ad-preview { display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); }
+ .ads-step-post-header { grid-column:1/-1; border-bottom:1px solid var(--color-separator); }
+ .ads-step-post-cover { aspect-ratio:1; height:100%; }
+ .ads-step-post-body { align-content:center; padding:10px; font-size:10px; }
+ .ads-step-post-actions { gap:6px; flex-wrap:wrap; }
+ .ads-step-post-actions > span { flex-basis:100%; margin-left:0; }
+}

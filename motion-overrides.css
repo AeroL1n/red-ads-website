@@ -1,0 +1,67 @@
+/* Local parameter hooks. Original reference assets remain the baseline. */
+.ads-site[data-motion-lab] .reveal-up[data-reveal-ready] {
+ --reveal-distance:var(--ads-reveal-distance,60px);
+ --reveal-duration:var(--ads-reveal-duration,1000ms);
+ --reveal-stagger:var(--ads-reveal-stagger,150ms);
+ --reveal-ease:var(--ads-reveal-ease,cubic-bezier(0.16,1,0.3,1));
+}
+.ads-site[data-fade-disabled] .ads-card-scroll:not(.ads-tool-story-copy),
+.ads-site[data-sticky-fade-disabled] .ads-tool-story-copy { mask-image:none; -webkit-mask-image:none; }
+@media(prefers-reduced-motion:no-preference) {
+ /* Same preview hooks as the existing shared card copy. The normal entry
+    uses the original discovery-card__copy rules directly from pages.css. */
+ .ads-site[data-motion-lab] #benefit-grid .discovery-card__copy > * {
+  transition-duration:var(--ads-copy-duration,600ms);
+  transition-timing-function:var(--ads-copy-ease,cubic-bezier(0.16,1,0.3,1));
+  transition-delay:calc(var(--ads-copy-delay,0ms) + var(--card-text-order,0) * var(--ads-copy-stagger,50ms));
+ }
+ .ads-site[data-motion-lab] #benefit-grid .ads-benefit-back:not(.discovery-card--expanded) .discovery-card__copy > * {
+  opacity:var(--ads-copy-opacity,0);
+  transform:translateY(var(--ads-copy-distance,40px));
+ }
+ .ads-site[data-motion-lab] #lead-cards[data-scheme="a"] .seed-card__copy > * {
+  transition-duration:var(--ads-copy-duration,600ms);
+  transition-timing-function:var(--ads-copy-ease,cubic-bezier(0.16,1,0.3,1));
+  transition-delay:calc(var(--ads-copy-delay,0ms) + var(--card-text-order,0) * var(--ads-copy-stagger,50ms));
+ }
+ .ads-site[data-motion-lab] #lead-cards[data-scheme="a"] .seed-card:not(.seed-card--expanded) .seed-card__copy > * {
+  opacity:var(--ads-copy-opacity,0);
+  transform:translateY(var(--ads-copy-distance,40px));
+ }
+ .ads-site[data-motion-lab] #lead-cards .seed-card__bg {
+  transition:transform var(--ads-image-duration,450ms) var(--ads-image-ease,cubic-bezier(0.4,0,0.2,1)) !important;
+ }
+ .ads-site[data-motion-lab] #lead-cards .dc-overlay-brand {
+  transition:opacity var(--ads-overlay-duration,400ms) var(--ads-overlay-ease,cubic-bezier(0.16,1,0.3,1)) !important;
+ }
+ .ads-site[data-motion-lab] #lead-cards .seed-card__content { transition:transform var(--ads-content-duration,350ms) ease; }
+ .ads-site[data-motion-lab] .story-tile__media img { transition:transform var(--ads-image-duration,450ms) var(--ads-image-ease,cubic-bezier(0.4,0,0.2,1)); }
+
+ .ads-site[data-motion-lab] .nav,
+ .ads-site[data-motion-lab] .nav__links,
+ .ads-site[data-motion-lab] .nav__logo img { transition-duration:var(--ads-nav-duration,200ms); }
+ .ads-site[data-motion-lab] .ads-actions .btn-outline { transition-duration:var(--ads-button-duration,220ms); }
+ .ads-site[data-motion-lab] .ads-actions .discovery-btn-arrow { transition-duration:var(--ads-arrow-duration,220ms); }
+ .ads-site[data-motion-lab] .nav .nav__toggle { transition-duration:var(--ads-nav-duration,200ms); }
+ .ads-site[data-motion-lab] .nav .nav__links a { transition-duration:var(--ads-nav-link-duration,250ms); }
+ .ads-site[data-motion-lab] .nav .nav__indicator {
+  transition:transform var(--ads-indicator-duration,380ms) var(--ads-indicator-ease,cubic-bezier(0.22,1,0.36,1)), width var(--ads-indicator-duration,380ms) var(--ads-indicator-ease,cubic-bezier(0.22,1,0.36,1)), opacity var(--ads-indicator-fade-duration,200ms) ease;
+ }
+ .ads-site[data-motion-lab] .nav .nav__toggle-icon span { transition-duration:var(--ads-mobile-icon-duration,180ms); }
+ .ads-site[data-motion-lab] .ads-actions .btn-outline:hover .discovery-btn-arrow { transform:translateX(var(--ads-arrow-distance,2px)); }
+ .ads-site[data-motion-lab] #lead-cards .dc-btn {
+  transition-duration:var(--ads-control-duration,200ms);
+ }
+ .ads-site[data-motion-lab] #lead-cards .dc-btn::before,
+ .ads-site[data-motion-lab] #lead-cards .dc-btn::after {
+  transition:transform var(--ads-control-rotate-duration,300ms) var(--ads-control-ease,cubic-bezier(0.4,0,0.2,1)), background var(--ads-control-duration,200ms) ease;
+ }
+ .ads-site[data-motion-lab] #lead-cards .seed-card--expanded .dc-btn::before { transform:rotate(var(--ads-control-angle,45deg)) scaleY(0.95); }
+ .ads-site[data-motion-lab] #lead-cards .seed-card--expanded .dc-btn::after { transform:rotate(var(--ads-control-angle,45deg)) scaleX(0.95); }
+ .ads-site[data-motion-lab] .careers-hero__cta { transition-duration:var(--ads-hero-button-duration,180ms); }
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+ .ads-site[data-motion-lab] .story-tile:hover .story-tile__media img,
+ .ads-site[data-motion-lab] #lead-cards .seed-card:hover .seed-card__bg { transform:scale(var(--ads-image-scale,1.04)); }
+ .ads-site[data-motion-lab] #lead-cards .seed-card--expanded:hover .seed-card__content { transform:scale(var(--ads-content-scale,1.03)); }
+}
