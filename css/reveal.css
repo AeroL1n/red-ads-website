@@ -1,0 +1,46 @@
+:root {
+  --reveal-distance: 60px;
+  --reveal-duration: 1000ms;
+  --reveal-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --reveal-stagger: 150ms;
+}
+
+.reveal-up { --reveal-order: 0; }
+.reveal-up.reveal-d1 { --reveal-order: 1; }
+.reveal-up.reveal-d2 { --reveal-order: 2; }
+.reveal-up.reveal-d3 { --reveal-order: 3; }
+.reveal-up.reveal-d4 { --reveal-order: 4; }
+.reveal-up.reveal-d5 { --reveal-order: 5; }
+.reveal-up.reveal-d6 { --reveal-order: 6; }
+.reveal-up.reveal-d7 { --reveal-order: 7; }
+.reveal-up.reveal-d8 { --reveal-order: 8; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-up[data-reveal-ready] {
+    opacity: 0;
+    transform: translateY(var(--reveal-distance));
+  }
+
+  .reveal-up[data-reveal-ready].is-revealed {
+    opacity: 1;
+    transform: translateY(0);
+    transition:
+      opacity var(--reveal-duration) var(--reveal-ease),
+      transform var(--reveal-duration) var(--reveal-ease);
+    transition-delay: calc(var(--reveal-order) * var(--reveal-stagger));
+  }
+
+  .reveal-up[data-reveal-ready]:focus-within {
+    opacity: 1;
+    transform: translateY(0);
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-up[data-reveal-ready] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

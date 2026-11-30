@@ -1,0 +1,506 @@
+/* Shared mobile hero; desktop uses the shared site layout. */
+:is(.page--about, .page--technology, .page--social, .page--careers) {
+  --technology-content-max: 1178px;
+  --technology-side: 20px;
+  --gutter: max(var(--technology-side), calc((100vw - var(--technology-content-max)) / 2));
+  --technology-hero-leading: 56px;
+  --technology-section-size: 36px;
+  --technology-section-leading: 44px;
+  --technology-card-size: 20px;
+  --technology-card-leading: 28px;
+  --technology-body-size: 16px;
+  --technology-body-leading: 24px;
+  --technology-text-brand: #d51b39;
+  width: 100%;
+  zoom: 1;
+  font-synthesis: none;
+}
+
+@media (min-width: 640px) {
+  :is(.page--about, .page--technology, .page--social, .page--careers) {
+    --technology-side: 40px;
+  }
+}
+
+.page--social > main,
+.page--social > .footer,
+.page--about > main,
+.page--about > .footer,
+.page--careers > main,
+.page--careers > .footer {
+  --gutter: 280px;
+  width: var(--page-width);
+  zoom: var(--page-scale, 1);
+}
+
+:is(.page--about, .page--technology, .page--social, .page--careers) .nav {
+  width: 100%;
+  height: 72px;
+  padding-inline: var(--gutter);
+}
+
+:is(.page--about, .page--technology, .page--social, .page--careers) .nav.nav--sticky {
+  right: 0;
+  width: 100%;
+}
+
+:is(.page--about, .page--technology, .page--social, .page--careers) .nav__links {
+  align-items: center;
+  gap: clamp(24px, 2.4vw, 36px);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+:is(.page--about, .page--technology, .page--social, .page--careers) .nav__links li {
+  line-height: inherit;
+}
+
+:is(.page--about, .page--technology, .page--social, .page--careers) .nav__links a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+:is(.page--about, .page--technology, .page--social, .page--careers) .nav__toggle {
+  display: none;
+}
+
+:is(.page--about, .page--technology, .page--social, .page--careers) .nav__toggle:focus-visible,
+:is(.page--about, .page--technology, .page--social, .page--careers) .nav__links a:focus-visible,
+.page--careers .careers-hero__cta:focus-visible,
+.page--technology .technology-research__btn:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+:is(.page--about, .page--technology, .page--social, .page--careers) .page-hero {
+  height: var(--hero-height);
+}
+
+:is(.page--about, .page--technology, .page--social, .page--careers) .page-hero .page-hero__overlay {
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.58) 0%,
+    rgba(0, 0, 0, 0.58) 12%,
+    rgba(0, 0, 0, 0.2) 40%,
+    rgba(0, 0, 0, 0.7) 75%,
+    rgba(0, 0, 0, 0.7) 100%
+  ) !important;
+}
+
+:is(.page--about, .page--technology, .page--social, .page--careers) .page-hero .page-hero__content {
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: clamp(40px, 5vw, 72px);
+  width: auto;
+  gap: 24px;
+  margin: 0;
+}
+
+:is(.page--about, .page--technology, .page--social, .page--careers) .page-hero .page-hero__copy {
+  width: min(100%, 600px);
+  min-width: 0;
+  flex-shrink: 1;
+}
+
+:is(.page--about, .page--technology, .page--social, .page--careers) .page-hero .page-hero__content h1 {
+  width: auto;
+  max-width: 100%;
+  font-size: var(--heading-1-size);
+  font-weight: var(--weight-emphasis);
+  line-height: var(--technology-hero-leading);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+:is(.page--about, .page--technology, .page--social, .page--careers) .page-hero .page-hero__content p {
+  width: auto;
+  max-width: 560px;
+  font-size: var(--technology-body-size);
+  font-weight: var(--weight-body);
+  line-height: var(--technology-body-leading);
+  color: #fff;
+  opacity: 0.94;
+  text-wrap: pretty;
+}
+
+.page--careers .page-hero .page-hero__content p {
+  opacity: 1;
+}
+
+.page--careers .careers-hero__actions {
+  flex: 0 0 auto;
+  max-width: 45%;
+}
+
+.page--technology .technology-values,
+.page--technology .technology-responsible,
+.page--technology .technology-research {
+  padding: clamp(72px, 8vw, 120px) var(--gutter);
+}
+
+.page--technology .technology-values__header,
+.page--technology .technology-responsible__header,
+.page--technology .technology-research__intro {
+  width: 100%;
+  max-width: var(--technology-content-max);
+  margin: 0 auto clamp(40px, 5vw, 64px);
+}
+
+.page--technology .technology-values__header,
+.page--technology .technology-responsible__header {
+  gap: 16px;
+}
+
+.page--technology .technology-values__header h2,
+.page--technology .technology-feature__text h2,
+.page--technology .technology-responsible__header h2,
+.page--technology .technology-research__intro h2 {
+  width: auto;
+  font-size: var(--technology-section-size);
+  font-weight: var(--weight-emphasis);
+  line-height: var(--technology-section-leading);
+  color: var(--text-heading);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.page--technology .technology-values__header p,
+.page--technology .technology-responsible__header p {
+  width: auto;
+  max-width: 600px;
+}
+
+.page--technology .technology-values__header p,
+.page--technology .technology-value-card p,
+.page--technology .technology-feature__text p,
+.page--technology .technology-responsible__header p,
+.page--technology .technology-responsible-card p,
+.page--technology .technology-research__intro p,
+.page--technology .technology-research__studio > p {
+  font-size: var(--technology-body-size);
+  font-weight: var(--weight-body);
+  line-height: var(--technology-body-leading);
+  color: var(--text-body);
+  opacity: 1;
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+
+.page--technology .technology-values__grid,
+.page--technology .technology-responsible__cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  width: 100%;
+  max-width: var(--technology-content-max);
+  margin-inline: auto;
+}
+
+.page--technology .technology-values__row {
+  display: contents;
+}
+
+.page--technology .technology-value-card,
+.page--technology .technology-responsible-card {
+  height: auto;
+  min-height: 300px;
+  padding: 32px;
+  gap: 32px;
+  cursor: default;
+}
+
+.page--technology .technology-value-card h3,
+.page--technology .technology-responsible-card h3,
+.page--technology .technology-research__studio h3,
+.page--technology .technology-research__tagline {
+  font-weight: var(--weight-heading);
+  line-height: var(--technology-card-leading);
+  color: var(--text-heading);
+  text-wrap: balance;
+}
+
+.page--technology :is(.technology-value-card, .technology-responsible-card, .technology-research__studio) h3 {
+  font-size: var(--heading-3-size);
+}
+
+.page--technology .technology-research__tagline {
+  font-size: var(--technology-card-size);
+}
+
+.page--technology .technology-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(40px, 6vw, 96px);
+  min-height: 0;
+  padding: clamp(56px, 6vw, 88px) var(--gutter);
+}
+
+.page--technology .technology-feature__media,
+.page--technology .technology-research__media {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 672 / 430;
+}
+
+.page--technology .technology-feature__text {
+  width: auto;
+  min-width: 0;
+}
+
+.page--technology .technology-feature__text h2 {
+  margin-bottom: 16px;
+}
+
+.page--technology .technology-feature__text p + p {
+  margin-top: 16px;
+}
+
+.page--technology .technology-research__intro,
+.page--technology .technology-research__panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(40px, 6vw, 96px);
+}
+
+.page--technology .technology-research__intro p,
+.page--technology .technology-research__studio > p,
+.page--technology .technology-research__content,
+.page--technology .technology-research__panel,
+.page--technology .technology-research__divider {
+  width: 100%;
+}
+
+.page--technology .technology-research__panel {
+  max-width: var(--technology-content-max);
+  margin-inline: auto;
+  align-items: center;
+}
+
+.page--technology .technology-research__content {
+  min-width: 0;
+}
+
+.page--technology .technology-research__btn {
+  min-height: 44px;
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--technology-text-brand);
+}
+
+.page--technology .footer {
+  min-height: 0;
+  gap: 64px;
+  padding: 80px var(--gutter) 24px;
+}
+
+.page--technology .footer__top {
+  width: 100%;
+  max-width: var(--technology-content-max);
+  gap: 40px;
+  margin-inline: auto;
+}
+
+.page--technology .footer__cols {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  flex: 1;
+  width: auto;
+  gap: 24px;
+}
+
+.page--technology .footer__col {
+  width: auto;
+  min-width: 0;
+  font-size: 14px;
+  line-height: 21px;
+}
+
+.page--technology .footer__copy {
+  padding-top: 0;
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--text-muted);
+}
+
+@media (max-width: 1023px) {
+  :is(.page--about, .page--technology, .page--social, .page--careers) .nav__toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: var(--radius-pill);
+    background: rgba(0, 0, 0, 0.28);
+    color: #fff;
+    font: 500 14px/20px var(--font);
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  :is(.page--about, .page--technology, .page--social, .page--careers) .nav.nav--sticky .nav__toggle {
+    border-color: rgba(0, 0, 0, 0.16);
+    background: #fff;
+    color: var(--color-text);
+  }
+
+  :is(.page--about, .page--technology, .page--social, .page--careers) .nav__toggle-icon {
+    display: grid;
+    gap: 5px;
+    width: 18px;
+  }
+
+  :is(.page--about, .page--technology, .page--social, .page--careers) .nav__toggle-icon span {
+    display: block;
+    height: 1.5px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform 0.18s ease;
+  }
+
+  :is(.page--about, .page--technology, .page--social, .page--careers) .nav__toggle[aria-expanded="true"] .nav__toggle-icon span:first-child {
+    transform: translateY(3.25px) rotate(45deg);
+  }
+
+  :is(.page--about, .page--technology, .page--social, .page--careers) .nav__toggle[aria-expanded="true"] .nav__toggle-icon span:last-child {
+    transform: translateY(-3.25px) rotate(-45deg);
+  }
+
+  :is(.page--about, .page--technology, .page--social, .page--careers) .nav .nav__links {
+    position: absolute;
+    top: calc(100% + 4px);
+    right: var(--gutter);
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    width: min(320px, calc(100vw - 2 * var(--technology-side)));
+    max-height: min(500px, calc(100dvh - 92px));
+    overflow-y: auto;
+    padding: 8px;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+    color: var(--color-text);
+  }
+
+  :is(.page--about, .page--technology, .page--social, .page--careers) .nav .nav__links.is-open {
+    display: flex;
+  }
+
+  :is(.page--about, .page--technology, .page--social, .page--careers) .nav__links a {
+    padding: 0 16px;
+    border-radius: 8px;
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  :is(.page--about, .page--technology, .page--social, .page--careers) .nav__links li.is-active a {
+    color: var(--technology-text-brand);
+  }
+
+  :is(.page--about, .page--technology, .page--social, .page--careers) .nav__indicator {
+    display: none;
+  }
+
+  .page--technology .technology-values__grid,
+  .page--technology .technology-responsible__cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .page--technology .technology-feature,
+  .page--technology .technology-research__intro,
+  .page--technology .technology-research__panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .page--technology .technology-feature {
+    gap: 28px;
+  }
+
+  .page--technology .footer__top {
+    flex-direction: column;
+  }
+
+  .page--technology .footer__cols {
+    width: 100%;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px 24px;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .page--technology .technology-responsible-card:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 767px) {
+  .page--technology .page-hero--technology .page-hero__bg {
+    object-position: 30% center;
+  }
+}
+
+@media (max-width: 639px) {
+  .page--technology {
+    --technology-section-size: 30px;
+    --technology-section-leading: 38px;
+    --technology-card-size: 18px;
+    --technology-card-leading: 26px;
+  }
+
+  :is(.page--about, .page--technology, .page--social, .page--careers) .page-hero .page-hero__content {
+    display: block;
+  }
+
+  :is(.page--about, .page--technology, .page--social, .page--careers) .page-hero__scroll {
+    margin-top: 24px;
+  }
+
+  .page--careers .careers-hero__actions {
+    max-width: 100%;
+    margin-top: 24px;
+  }
+
+  .page--technology .technology-values__grid,
+  .page--technology .technology-responsible__cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .page--technology .technology-value-card,
+  .page--technology .technology-responsible-card {
+    min-height: 0;
+    padding: 24px;
+  }
+
+  .page--technology .footer__cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :is(.page--about, .page--technology, .page--social, .page--careers) .nav__links a:hover {
+    opacity: 0.7;
+  }
+
+  :is(.page--about, .page--technology, .page--social, .page--careers) .nav .nav__links.is-open a:hover {
+    background: rgba(0, 0, 0, 0.04);
+  }
+
+  .page--technology .technology-research__btn:hover {
+    border-color: var(--technology-text-brand);
+    background: var(--technology-text-brand);
+    color: #fff;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.page--about, .page--technology, .page--social, .page--careers) .nav__toggle-icon span {
+    transition: none;
+  }
+}
