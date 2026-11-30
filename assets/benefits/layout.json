@@ -1,0 +1,196 @@
+{
+  "description": "Frozen pre-restyle artwork geometry in the original 52 x 52 composition. Anchors include the original blur geometry; placement boxes exclude foreignObject blur padding.",
+  "illustrations": [
+    {
+      "name": "overseas-growth",
+      "roles": {
+        "globe": {
+          "anchor": {
+            "cx": 25.65400505065918,
+            "cy": 28.221967697143555,
+            "bottom": 46.38400459289551
+          },
+          "box": {
+            "x": 7.167970657348633,
+            "y": 10.059930801391602,
+            "width": 36.972063064575195,
+            "height": 36.32406806945801
+          },
+          "runs": 1,
+          "replacement": {
+            "file": "elements/globe.svg",
+            "sourceFile": "design-assets/illustrations/elements/全球.svg",
+            "box": {
+              "x": -9.604264050722122e-10,
+              "y": 0.19873876869678497,
+              "width": 36.97203445530613,
+              "height": 36.324061676859856
+            }
+          }
+        },
+        "pin": {
+          "anchor": {
+            "cx": 40.49844932556152,
+            "cy": 13.053839683532715,
+            "bottom": 24.6725891828537
+          },
+          "box": {
+            "x": 33.9984016418457,
+            "y": 4.589839935302734,
+            "width": 13,
+            "height": 16.928024291992188
+          },
+          "runs": 2
+        },
+        "store": {
+          "anchor": {
+            "cx": 12.43100380897522,
+            "cy": 40.59989929199219,
+            "bottom": 48.59989929199219
+          },
+          "box": {
+            "x": 3.76806378364563,
+            "y": 32.59989929199219,
+            "width": 17.32588005065918,
+            "height": 16
+          },
+          "runs": 1,
+          "replacement": {
+            "file": "elements/store.svg",
+            "sourceFile": "design-assets/illustrations/elements/市场.svg",
+            "box": {
+              "x": 2.086162567138672e-07,
+              "y": 0,
+              "width": 17.325910568237305,
+              "height": 16
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "content-interest",
+      "roles": {
+        "note": {
+          "anchor": {
+            "cx": 27.657299041748047,
+            "cy": 26.439565658569336,
+            "bottom": 46.074201583862305
+          },
+          "box": {
+            "x": 10.089599609375,
+            "y": 6.804929733276367,
+            "width": 35.135398864746094,
+            "height": 39.2692756652832
+          },
+          "runs": 2
+        },
+        "bookmark": {
+          "anchor": {
+            "cx": 38.00529861450195,
+            "cy": 9.615143775939941,
+            "bottom": 15.655827522277832
+          },
+          "box": {
+            "x": 33.08919906616211,
+            "y": 3.574460029602051,
+            "width": 9.832199096679688,
+            "height": 12.081367492675781
+          },
+          "runs": 1,
+          "replacement": {
+            "file": "elements/bookmark.svg",
+            "sourceFile": "design-assets/illustrations/elements/收藏.svg",
+            "box": {
+              "x": 3.0,
+              "y": 0,
+              "width": 9.832200050354004,
+              "height": 12.081350326538086
+            }
+          }
+        },
+        "spark": {
+          "anchor": {
+            "cx": 10.77904999256134,
+            "cy": 39.92539978027344,
+            "bottom": 52.67539978027344
+          },
+          "box": {
+            "x": 2.2791004180908203,
+            "y": 31.425399780273438,
+            "width": 17,
+            "height": 17
+          },
+          "runs": 1,
+          "replacement": {
+            "file": "elements/spark.svg",
+            "sourceFile": "design-assets/illustrations/elements/金币.svg",
+            "box": {
+              "x": 0,
+              "y": 0,
+              "width": 17,
+              "height": 17
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "seed-opportunities",
+      "roles": {
+        "sprout": {
+          "anchor": {
+            "cx": 25.9949893951416,
+            "cy": 25.264899253845215,
+            "bottom": 45.82657337188721
+          },
+          "box": {
+            "x": 2.46337890625,
+            "y": 4.703225135803223,
+            "width": 47.0632209777832,
+            "height": 41.123348236083984
+          },
+          "runs": 1
+        },
+        "paper": {
+          "anchor": {
+            "cx": 14.500925064086914,
+            "cy": 35.7196102142334,
+            "bottom": 44.66812515258789
+          },
+          "box": {
+            "x": 5.243228912353516,
+            "y": 26.771095275878906,
+            "width": 18.515392303466797,
+            "height": 17.897029876708984
+          },
+          "runs": 1,
+          "replacement": {
+            "file": "elements/paper.svg",
+            "sourceFile": "design-assets/illustrations/elements/笔记小.svg",
+            "box": {
+              "x": 0.41534456610679626,
+              "y": 0.41528457403182983,
+              "width": 18.515378952026367,
+              "height": 17.897037506103516
+            }
+          }
+        },
+        "person": {
+          "anchor": {
+            "cx": 32.54634761810303,
+            "cy": 39.302812576293945,
+            "bottom": 46.75172424316406
+          },
+          "box": {
+            "x": 24.056394577026367,
+            "y": 31.853900909423828,
+            "width": 16.97990608215332,
+            "height": 14.897823333740234
+          },
+          "runs": 1
+        }
+      }
+    }
+  ]
+}
