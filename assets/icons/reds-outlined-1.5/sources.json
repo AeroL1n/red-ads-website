@@ -1,0 +1,92 @@
+[
+  {
+    "name": "port",
+    "label": "便捷入局",
+    "section": "卖点",
+    "url": "https://www.figma.com/design/WlbXCgaG6oNigpcKNOtsFh/-ReDs--Icons?node-id=6-300&t=WcbMBOjpDmuSA41U-0"
+  },
+  {
+    "name": "brand",
+    "label": "品牌自主",
+    "section": "卖点",
+    "url": "https://www.figma.com/design/WlbXCgaG6oNigpcKNOtsFh/-ReDs--Icons?node-id=6-244&t=WcbMBOjpDmuSA41U-0"
+  },
+  {
+    "name": "note_view",
+    "label": "笔记触达",
+    "section": "卖点",
+    "url": "https://www.figma.com/design/WlbXCgaG6oNigpcKNOtsFh/-ReDs--Icons?node-id=289-97&t=WcbMBOjpDmuSA41U-0"
+  },
+  {
+    "name": "note_interaction",
+    "label": "兴趣转化",
+    "section": "卖点",
+    "url": "https://www.figma.com/design/WlbXCgaG6oNigpcKNOtsFh/-ReDs--Icons?node-id=289-103&t=WcbMBOjpDmuSA41U-0"
+  },
+  {
+    "name": "conversation",
+    "label": "线索承接",
+    "section": "卖点",
+    "url": "https://www.figma.com/design/WlbXCgaG6oNigpcKNOtsFh/-ReDs--Icons?node-id=20517-10&t=WcbMBOjpDmuSA41U-0"
+  },
+  {
+    "name": "note_overview",
+    "label": "效果进阶",
+    "section": "卖点",
+    "url": "https://www.figma.com/design/WlbXCgaG6oNigpcKNOtsFh/-ReDs--Icons?node-id=18262-640&t=WcbMBOjpDmuSA41U-0"
+  },
+  {
+    "name": "official",
+    "label": "官方认证",
+    "section": "专业号",
+    "url": "https://www.figma.com/design/WlbXCgaG6oNigpcKNOtsFh/-ReDs--Icons?node-id=6-242&t=WcbMBOjpDmuSA41U-0"
+  },
+  {
+    "name": "chat",
+    "label": "无限消息",
+    "section": "专业号",
+    "url": "https://www.figma.com/design/WlbXCgaG6oNigpcKNOtsFh/-ReDs--Icons?node-id=18273-201&t=WcbMBOjpDmuSA41U-0"
+  },
+  {
+    "name": "store",
+    "label": "商业化基础",
+    "section": "专业号",
+    "url": "https://www.figma.com/design/WlbXCgaG6oNigpcKNOtsFh/-ReDs--Icons?node-id=24429-9&t=WcbMBOjpDmuSA41U-0"
+  },
+  {
+    "name": "private",
+    "label": "组织与权限",
+    "section": "Business Center",
+    "url": "https://www.figma.com/design/WlbXCgaG6oNigpcKNOtsFh/-ReDs--Icons?node-id=8499-75&t=WcbMBOjpDmuSA41U-0"
+  },
+  {
+    "name": "batch_management",
+    "label": "账户与资产",
+    "section": "Business Center",
+    "url": "https://www.figma.com/design/WlbXCgaG6oNigpcKNOtsFh/-ReDs--Icons?node-id=52597-39&t=WcbMBOjpDmuSA41U-0"
+  },
+  {
+    "name": "wallet",
+    "label": "资金与数据",
+    "section": "Business Center",
+    "url": "https://www.figma.com/design/WlbXCgaG6oNigpcKNOtsFh/-ReDs--Icons?node-id=18262-245&t=WcbMBOjpDmuSA41U-0"
+  },
+  {
+    "name": "add_note",
+    "label": "创建计划",
+    "section": "Ads Manager",
+    "url": "https://www.figma.com/design/WlbXCgaG6oNigpcKNOtsFh/-ReDs--Icons?node-id=52597-72&t=WcbMBOjpDmuSA41U-0"
+  },
+  {
+    "name": "ad_high_quality",
+    "label": "审核与投放",
+    "section": "Ads Manager",
+    "url": "https://www.figma.com/design/WlbXCgaG6oNigpcKNOtsFh/-ReDs--Icons?node-id=28473-5&t=WcbMBOjpDmuSA41U-0"
+  },
+  {
+    "name": "statistics",
+    "label": "报表与洞察",
+    "section": "Ads Manager",
+    "url": "https://www.figma.com/design/WlbXCgaG6oNigpcKNOtsFh/-ReDs--Icons?node-id=18262-385&t=WcbMBOjpDmuSA41U-0"
+  }
+]
